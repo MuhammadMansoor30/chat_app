@@ -4,7 +4,7 @@ from chat.serializers import ConversationSerializer
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
-from django.db.models import Count
+from django.db.models import Count, Q
 from chat.models import Conversation, User
 
 class ConversationListView(APIView):
@@ -26,7 +26,8 @@ class ConversationListView(APIView):
         users = User.objects.filter(deleted=False, id__in=participants)
 
         if len(users) > 1:
-            conversation = Conversation.objects.filter(participants__in=users).annotate(num_participants=Count('participants')).filter(num_participants=len(users)).first()
+            # Counting all the participants and matched participants of a conversation and then filtering them based on the users count.
+            conversation = Conversation.objects.annotate(num_participants=Count("participants", distinct=True), matched_participants=Count("participants", filter=Q(participants__in=users), distinct=True)).filter(deleted=False, num_participants=len(users), matched_participants=len(users)).first()
 
             serializer = self.serializer_class(data = request.data)
             if not conversation:

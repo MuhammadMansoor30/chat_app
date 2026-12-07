@@ -15,11 +15,11 @@ class Message(AtByMixin):
 
     PENDING = 0
     SENT = 1
-    DELIEVERED = 2
+    DELIVERED = 2
     SEEN = 3
     STATUS_TYPES = ((PENDING, "Pending"),
     (SENT, "Sent"),
-    (DELIEVERED, "Delievered"),
+    (DELIVERED, "Delivered"),
     (SEEN, "Seen"))
 
     message         = models.CharField(max_length=255, null=True, blank=True)
@@ -32,3 +32,22 @@ class Message(AtByMixin):
 
     def __str__(self):
         return f"{self.sender.full_name} sent a {self.type}"
+
+class MessagePreview(AtByMixin):
+    PENDING = 0
+    SENT = 1
+    DELIVERED = 2
+    SEEN = 3
+    STATUS_TYPES = ((PENDING, "Pending"),
+    (SENT, "Sent"),
+    (DELIVERED, "Delivered"),
+    (SEEN, "Seen"))
+    
+    message         = models.ForeignKey("Message", related_name="message_preview", on_delete=models.DO_NOTHING, null=True, blank=True)
+    recipient       = models.ForeignKey("User", related_name="+", on_delete=models.DO_NOTHING, null=True, blank=True)
+    status          = models.IntegerField(choices=STATUS_TYPES, default=STATUS_TYPES[0][0])
+    delivered_at    = models.DateTimeField(null=True, blank=True)
+    seen_at         = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['message', 'recipient'], name='unique_message_recipient')]
