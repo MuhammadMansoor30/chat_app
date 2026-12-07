@@ -3,6 +3,7 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, Permis
 import uuid
 from simple_history.models import HistoricalRecords
 
+# Need to Remove then before final
 def get_profile_image_path(self, filename):
     return f'profile_images/users/{self.pk}/{str(uuid.uuid4())}.png'
 
@@ -61,7 +62,7 @@ class User(AbstractBaseUser):
     cnic                    = models.CharField(max_length=13, unique=True, db_index=True)
     mobile                  = models.CharField(max_length=11, blank=True, null=True)
     full_name               = models.CharField(max_length=90, blank=True, null=True, db_index=True)
-    profile_image           = models.ImageField(max_length=255, upload_to=get_profile_image_path, null=True, blank=True, default=get_default_profile_image_path)
+    profile_image           = models.CharField(max_length=255, null = True, blank = True)
     deleted                 = models.BooleanField(default=False)
     roles                   = models.ManyToManyField('Role', related_name='users')
     is_staff                = models.BooleanField(default=False)
