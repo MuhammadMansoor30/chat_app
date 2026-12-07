@@ -9,6 +9,7 @@ from chat.models import Permission
 
 all_permission = [
     {"name": "Read User", "code_name": "user_read", "description": "User can read other users"},
+    {"name": "Update User", "code_name": "user_update", "description": "User can update profile details"},
     {"name": "Read Role", "code_name": "role_read", "description": "User can read all roles"},
     {"name": "Create Role", "code_name": "role_create", "description": "User can create roles"},
     {"name": "Update Role", "code_name": "role_update", "description": "User can udpate roles"},

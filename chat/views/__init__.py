@@ -11,3 +11,4 @@ from .refresh_view import RefreshView
 from .message_list_create_view import MessageListView
 from .messages_update_delete_view import MessagesDetailView
 from .user_list_create_view import UserListView
+from .user_update_delete_view import UserDetailView

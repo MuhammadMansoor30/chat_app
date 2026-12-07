@@ -32,3 +32,10 @@ async def user_disconneted(user_id, channel_name):
 
 async def total_online_users():
     return await redis_client.scard("online_users")
+
+async def get_online_users():
+    users = await redis_client.smembers("online_users")
+
+    online_users = [int(user.decode("utf-8")) for user in users]
+
+    return online_users
