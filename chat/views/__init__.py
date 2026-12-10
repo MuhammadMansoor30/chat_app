@@ -12,3 +12,5 @@ from .message_list_create_view import MessageListView
 from .messages_update_delete_view import MessagesDetailView
 from .user_list_create_view import UserListView
 from .user_update_delete_view import UserDetailView
+from .issue_list_create_view import IssueListCreateView, IssueTypeListCreateView, CommentListCreateView
+from .issue_update_delete_view import IssueDetailView, IssueTypeDetailView, CommentDetailView

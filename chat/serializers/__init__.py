@@ -4,3 +4,4 @@ from .organization_serializer import OrganizationSerializer
 from .permission_serializer import PermissionSerializer
 from .conversation_serializer import ConversationSerializer
 from .messages_serializer import MessageSerializer
+from .issue_serializer import IssueSerializer, IssueTypeSerializer, CommentSerializer
