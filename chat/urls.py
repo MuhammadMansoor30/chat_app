@@ -8,6 +8,7 @@ urlpatterns = [
     path("refresh",                         views.RefreshView.as_view()),
     path("current",                         views.CurrentUserView.as_view()),
     path("users/",                          views.UserListView.as_view()),
+    path("users/<int:pk>",                  views.UserDetailView.as_view()),
     path("role/",                           views.RoleListView.as_view()),
     path("role/<int:pk>",                   views.RoleDetailView.as_view()),
     path("permission/",                     views.PermissionListView.as_view()),
@@ -16,6 +17,12 @@ urlpatterns = [
     path("conversation/",                   views.ConversationListView.as_view()),
     path("messages/",                       views.MessageListView.as_view()),
     path("messages/<int:pk>/",              views.MessagesDetailView.as_view()),
+    path("issues/",                         views.IssueListCreateView.as_view()),
+    path("issues/<int:pk>/",                views.IssueDetailView.as_view()),
+    path("comments/",                       views.CommentListCreateView.as_view()),
+    path("comments/<int:pk>/",              views.CommentDetailView.as_view()),
+    path("issue-type/",                     views.IssueTypeListCreateView.as_view()),
+    path("issue-type/<int:pk>",             views.IssueTypeDetailView.as_view()),
 
 ]
 

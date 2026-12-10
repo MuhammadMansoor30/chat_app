@@ -1,5 +1,5 @@
 from django.contrib import admin
-from chat.models import User, Role, Permission, Conversation, Message, Organization, MessagePreview
+from chat.models import User, Role, Permission, Conversation, Message, Organization, MessagePreview, Issue, IssueType, Comment, Device
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.admin import SimpleListFilter
 from simple_history.admin import SimpleHistoryAdmin
@@ -57,6 +57,21 @@ class MessagePreviewAdmin(admin.ModelAdmin):
     list_display = ('message__message', 'message__attachment', 'recipient__username', 'created_at')
     raw_id_fields = ('message', 'recipient', 'created_by', 'updated_by')
 
+class IssueAdmin(admin.ModelAdmin):
+    search_fields = ['name', 'assigned_to__username', 'type__name']
+    list_display = ('name', 'assigned_to__username', 'created_at')
+    raw_id_fields = ('assigned_to', 'reported_by', 'organization', 'type', 'created_by', 'updated_by')
+
+class CommentAdmin(admin.ModelAdmin):
+    search_fields = ['issue__name', 'issue__id']
+    list_display = ('text', 'issue__name', 'created_at')
+    raw_id_fields = ('issue', 'created_by', 'updated_by')
+
+class IssueTypeAdmin(admin.ModelAdmin):
+    search_fields = ['name']
+    list_display = ('name', 'created_at')
+    raw_id_fields = ('created_by', 'updated_by')
+
 # Register your models here.
 
 admin.site.site_header = "Chat App"
@@ -67,3 +82,6 @@ admin.site.register(Conversation, ConversationAdmin)
 admin.site.register(Message, MessageAdmin)
 admin.site.register(Organization, OrganizationAdmin)
 admin.site.register(MessagePreview, MessagePreviewAdmin)
+admin.site.register(Issue, IssueAdmin)
+admin.site.register(Comment, CommentAdmin)
+admin.site.register(IssueType, IssueTypeAdmin)

@@ -23,6 +23,18 @@ all_permission = [
     {"name": "Read Message", "code_name": "message_read", "description": "User can view a message"},
     {"name": "Create Message", "code_name": "message_create", "description": "User can send a message"},
     {"name": "Delete Message", "code_name": "message_delete", "description": "User can delete a message"},
+    {"name": "Get Issues", "code_name": "get_issues", "description": "User can view issues"},
+    {"name": "Create Issue", "code_name": "create_issue", "description": "User can create an issue"},
+    {"name": "Update Issue", "code_name": "update_issue", "description": "User can update an issue"},
+    {"name": "Delete Issue", "code_name": "delete_issue", "description": "User can delete an issue"},
+    {"name": "Get Comments", "code_name": "get_comments", "description": "User can view comments"},
+    {"name": "Create Comment", "code_name": "create_comment", "description": "User can create a comment"},
+    {"name": "Update Comment", "code_name": "update_comment", "description": "User can update a comment"},
+    {"name": "Delete Comment", "code_name": "delete_comment", "description": "User can delete a comment"},
+    {"name": "Get Issue Types", "code_name": "get_issue_types", "description": "User can view issue types"},
+    {"name": "Create Issue Type", "code_name": "create_issue_type", "description": "User can create an issue type"},
+    {"name": "Update Issue Type", "code_name": "update_issue_type", "description": "User can update an issue type"},
+    {"name": "Delete Issue Type", "code_name": "delete_issue_type", "description": "User can delete an issue type"},
 ]
 
 def add_permission():
