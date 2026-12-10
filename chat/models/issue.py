@@ -1,0 +1,48 @@
+from django.db import models
+from .at_by_mixin import AtByMixin
+
+# region Issue Model
+class Issue(AtByMixin):
+    PENDING = 0
+    IN_PROGRESS = 1
+    RESOLVED = 2
+    MORE_INFO_NEEDED = 3
+    OUT_OF_SCOPE = 4
+    CLOSED = 5
+    STATUS_TYPES = ((PENDING, "Pending"),
+    (IN_PROGRESS, "In Progress"),
+    (RESOLVED, "Resolved"),
+    (MORE_INFO_NEEDED, "More Info Needed"),
+    (OUT_OF_SCOPE, "Out of Scope"),
+    (CLOSED, "Closed"))
+
+    name         = models.CharField(max_length=255)
+    description  = models.TextField(null=True, blank=True)
+    attachments  = models.CharField(max_length=255, null=True, blank=True)
+    status       = models.IntegerField(choices=STATUS_TYPES, default=STATUS_TYPES[0][0])
+    type         = models.ForeignKey("IssueType", on_delete=models.DO_NOTHING)
+    assigned_to  = models.ForeignKey("User", on_delete=models.DO_NOTHING, null=True, blank=True, related_name='assigned_to')
+    reported_by  = models.ForeignKey("User", on_delete=models.DO_NOTHING)
+    resolved_at  = models.DateTimeField(null=True, blank=True)
+    organization = models.ForeignKey("Organization", on_delete=models.DO_NOTHING, null=True, blank=True)
+
+
+    def __str__(self):
+        return f"{self.name} | {self.type} | {self.status}"
+
+
+# region Comment Model
+class Comment(AtByMixin):
+    text    = models.TextField(null=True, blank=True)
+    issue   = models.ForeignKey("Issue", on_delete=models.DO_NOTHING, null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.issue.name} | {self.created_by}"
+
+
+# region IssueType Model
+class IssueType(AtByMixin):
+    name    = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.name
