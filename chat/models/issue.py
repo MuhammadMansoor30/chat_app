@@ -16,11 +16,18 @@ class Issue(AtByMixin):
     (OUT_OF_SCOPE, "Out of Scope"),
     (CLOSED, "Closed"))
 
+    PRIORITY_CHOICES = [
+        ("low", "Low"),
+        ("medium", "Medium"),
+        ("high", "High"),
+    ]
+
     name         = models.CharField(max_length=255)
     description  = models.TextField(null=True, blank=True)
     attachments  = models.CharField(max_length=255, null=True, blank=True)
     status       = models.IntegerField(choices=STATUS_TYPES, default=STATUS_TYPES[0][0])
     type         = models.ForeignKey("IssueType", on_delete=models.DO_NOTHING)
+    priority     = models.CharField(max_length=20, choices=PRIORITY_CHOICES, default="low")
     assigned_to  = models.ForeignKey("User", on_delete=models.DO_NOTHING, null=True, blank=True, related_name='assigned_to')
     reported_by  = models.ForeignKey("User", on_delete=models.DO_NOTHING)
     resolved_at  = models.DateTimeField(null=True, blank=True)
