@@ -27,7 +27,7 @@ class IssueSerializer(serializers.ModelSerializer):
         instance['assigned_to_name'] = assigned_to_name
         instance['reported_by_name'] = reported_by_name
         instance['organization_name'] = organization_name
-        instance['attachment'] = self.fetch_attachments(attachment) if attachment else None
+        instance['attachments'] = self.fetch_attachments(attachment) if attachment else None
         
         return instance
     
