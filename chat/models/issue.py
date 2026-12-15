@@ -31,6 +31,7 @@ class Issue(AtByMixin):
     assigned_to  = models.ForeignKey("User", on_delete=models.DO_NOTHING, null=True, blank=True, related_name='assigned_to')
     reported_by  = models.ForeignKey("User", on_delete=models.DO_NOTHING)
     resolved_at  = models.DateTimeField(null=True, blank=True)
+    remarks      = models.CharField(max_length=255, null=True, blank=True)
     organization = models.ForeignKey("Organization", on_delete=models.DO_NOTHING, null=True, blank=True)
 
 
