@@ -1,5 +1,6 @@
 from django.db import models
 from chat.models import AtByMixin
+from simple_history.models import HistoricalRecords
 
 class Message(AtByMixin):
     TEXT = 0
@@ -28,6 +29,7 @@ class Message(AtByMixin):
     type            = models.IntegerField(choices=MESSAGE_TYPES, default=MESSAGE_TYPES[0][0])
     attachment      = models.CharField(max_length=255, null = True, blank = True)
     status          = models.IntegerField(choices=STATUS_TYPES, default=STATUS_TYPES[0][0])
+    history         = HistoricalRecords()
 
 
     def __str__(self):
@@ -48,6 +50,7 @@ class MessagePreview(AtByMixin):
     status          = models.IntegerField(choices=STATUS_TYPES, default=STATUS_TYPES[0][0])
     delivered_at    = models.DateTimeField(null=True, blank=True)
     seen_at         = models.DateTimeField(null=True, blank=True)
+    history         = HistoricalRecords()
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['message', 'recipient'], name='unique_message_recipient')]

@@ -1,20 +1,21 @@
 from django.db import models
 from .at_by_mixin import AtByMixin
+from simple_history.models import HistoricalRecords
 
 # region Issue Model
 class Issue(AtByMixin):
     PENDING = 0
     IN_PROGRESS = 1
     RESOLVED = 2
-    MORE_INFO_NEEDED = 3
-    OUT_OF_SCOPE = 4
-    CLOSED = 5
+    CLOSED = 3
+    MORE_INFO_NEEDED = 4
+    OUT_OF_SCOPE = 5
     STATUS_TYPES = ((PENDING, "Pending"),
     (IN_PROGRESS, "In Progress"),
     (RESOLVED, "Resolved"),
+    (CLOSED, "Closed"))
     (MORE_INFO_NEEDED, "More Info Needed"),
     (OUT_OF_SCOPE, "Out of Scope"),
-    (CLOSED, "Closed"))
 
     PRIORITY_CHOICES = [
         ("low", "Low"),
@@ -33,6 +34,7 @@ class Issue(AtByMixin):
     resolved_at  = models.DateTimeField(null=True, blank=True)
     remarks      = models.CharField(max_length=255, null=True, blank=True)
     organization = models.ForeignKey("Organization", on_delete=models.DO_NOTHING, null=True, blank=True)
+    history      = HistoricalRecords()
 
 
     def __str__(self):
@@ -43,6 +45,7 @@ class Issue(AtByMixin):
 class Comment(AtByMixin):
     text    = models.TextField(null=True, blank=True)
     issue   = models.ForeignKey("Issue", on_delete=models.DO_NOTHING, null=True, blank=True)
+    history = HistoricalRecords()
 
     def __str__(self):
         return f"{self.issue.name} | {self.created_by}"
@@ -51,6 +54,7 @@ class Comment(AtByMixin):
 # region IssueType Model
 class IssueType(AtByMixin):
     name    = models.CharField(max_length=255)
+    history = HistoricalRecords()
 
     def __str__(self):
         return self.name
