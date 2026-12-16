@@ -47,6 +47,9 @@ class IssueListCreateView(ListAPIView):
                 file_path = f"chat_app/issues/{issue.id}/{attachment}"
                 url = client.presigned_put_object(os.environ["BUCKET_NAME"], file_path, expires=timedelta(hours=2))
 
+                issue.attachments = file_path
+                issue.save()
+
             return Response({"msg": "Issue Created Successfully", "url": url}, status=status.HTTP_201_CREATED)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -63,7 +66,7 @@ class CommentListCreateView(ListAPIView):
         return super().get(self, request, *args, **kwargs)
 
     def get_queryset(self):
-        return Comment.objects.filter(deleted=False, issue=self.request.GET.get("issue")).order_by("-id")
+        return Comment.objects.filter(deleted=False, issue=self.request.GET.get("issue"))
 
     @permission_required(['create_comment'])
     def post(self, request, *args, **kwargs):
