@@ -18,7 +18,7 @@ class RoleFilter(SimpleListFilter):
 class CustomUserAdmin(UserAdmin, SimpleHistoryAdmin):
     list_display = ('username', 'created_at', 'updated_at', 'last_seen')
     readonly_fields = ['is_staff']
-    search_fields = ['username', 'full_name', 'cnic']
+    search_fields = ['username', 'full_name',]
     list_filter = ('deleted', RoleFilter)
     fieldsets = ()
     add_fieldsets = (

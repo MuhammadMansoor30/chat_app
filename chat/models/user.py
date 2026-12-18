@@ -59,7 +59,7 @@ class User(AbstractBaseUser):
     email                   = models.EmailField(max_length=60, blank=True, null=True)
     first_name              = models.CharField(max_length=30)
     last_name               = models.CharField(max_length=30)
-    cnic                    = models.CharField(max_length=13, unique=True, db_index=True)
+    # cnic                    = models.CharField(max_length=13, unique=True, db_index=True)   # No need for cnic in case of chat application
     mobile                  = models.CharField(max_length=11, blank=True, null=True)
     full_name               = models.CharField(max_length=90, blank=True, null=True, db_index=True)
     profile_image           = models.CharField(max_length=255, null = True, blank = True)

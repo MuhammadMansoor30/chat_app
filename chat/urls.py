@@ -3,6 +3,7 @@ from chat.consumer import ChatConsumer
 from chat import views
 
 urlpatterns = [
+    path("register",                        views.RegisterUserView.as_view()),
     path("login",                           views.LoginView.as_view()),
     path("logout",                          views.LogoutView.as_view()),
     path("refresh",                         views.RefreshView.as_view()),

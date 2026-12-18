@@ -3,7 +3,7 @@ from .role_update_delete_view import RoleDetailView
 from .permission_list_view import PermissionListView
 from .organization_list_create_view import OrganizationListView
 from .organization_update_delete_view import OrganizationDetailView
-from .login_view import LoginView
+from .login_view import LoginView, RegisterUserView
 from .logout_view import LogoutView
 from .conversation_list_create_view import ConversationListView
 from .current_user_view import CurrentUserView
